@@ -1,0 +1,10 @@
+[build]
+builder = "dockerfile"
+dockerfile = "apisix/Dockerfile"
+
+[deploy]
+startCommand = "apisix start -c /usr/local/apisix/conf/config.yaml"
+healthcheckPath = "/apisix/status"
+healthcheckTimeout = 60
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 3

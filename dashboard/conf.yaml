@@ -1,0 +1,78 @@
+conf:
+  listen:
+    host: 0.0.0.0
+    port: 9000
+  allow_list:
+    - 0.0.0.0/0
+  etcd:
+    endpoints:
+      - "${{ETCD_HOST}}:${{ETCD_PORT}}"
+    mtls:
+      key_file: ""
+      cert_file: ""
+      ca_file: ""
+    prefix: /apisix
+    username: ""
+    password: ""
+  log:
+    error_log:
+      level: warn
+      file_path: /dev/stderr
+    access_log:
+      file_path: /dev/stdout
+
+authentication:
+  secret: ${{DASHBOARD_SECRET}}
+  expire_time: 3600
+  users:
+    - username: ${{DASHBOARD_USERNAME}}
+      password: ${{DASHBOARD_PASSWORD}}
+
+plugins:
+  - api-breaker
+  - authz-casbin
+  - authz-keycloak
+  - basic-auth
+  - batch-requests
+  - consumer-restriction
+  - cors
+  - echo
+  - fault-injection
+  - file-logger
+  - grpc-transcode
+  - gzip
+  - hmac-auth
+  - http-logger
+  - ip-restriction
+  - jwt-auth
+  - kafka-logger
+  - key-auth
+  - limit-conn
+  - limit-count
+  - limit-req
+  - loggly
+  - node-status
+  - openid-connect
+  - prometheus
+  - proxy-cache
+  - proxy-mirror
+  - proxy-rewrite
+  - redirect
+  - referer-restriction
+  - request-id
+  - request-validation
+  - response-rewrite
+  - serverless-post-function
+  - serverless-pre-function
+  - sls-logger
+  - syslog
+  - tcp-logger
+  - traffic-split
+  - ua-restriction
+  - udp-logger
+  - uri-blocker
+  - wolf-rbac
+  - zipkin
+  - real-ip
+  - ext-plugin-pre-req
+  - ext-plugin-post-resp
